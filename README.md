@@ -15,6 +15,8 @@ Allt körs i webbläsaren. Ingen server, ingen inloggning, ingen kostnad, ingen 
 | 🗂️ **Ordkort** | 260 ord i 12 teman, schemalagda med förenklad SM-2 |
 | 🎤 **Uttalslabb** | 7 ljud (å, ä, ö, y, sj, tj, lång/kort vokal) med minimala par |
 | 🗣️ **Samtal** | 6 förgrenade dialogträd med talat eller valt svar |
+| 📐 **Grammatik** | 29 lektioner (kurs A–D) med 106 självrättande övningar |
+| 📖 **Läsa och lyssna** | 8 texter med 31 frågor, hörförståelse via uppläsning |
 | 📈 **Framsteg** | Streak, statistik och export/import av all data |
 
 ---
@@ -128,6 +130,14 @@ Skapa en ny `.json`-fil enligt formen i `src/data/types.ts`, importera den i `sr
 - varje nod behöver **2–3 alternativ**, så flervalsläget fungerar på telefoner utan mikrofon
 - `"next": null` avslutar samtalet
 - `keywords` är de betydelsebärande orden — de används för den generösa matchningen av talade svar
+
+### Nya grammatiklektioner — `src/data/grammar/*.ts`
+
+Lägg till en `GrammarRule` i filen för sin kategori; den dyker upp automatiskt i listan. Varje lektion behöver förklaring på persiska, nyckelpunkter, exempel och minst tre övningar. Övningsformaten är `choice` (välj rätt form), `wordorder` (drillar V2 och BIFF) och `transform` (producera formen, inte känna igen den).
+
+### Nya texter — `src/data/texts.ts`
+
+En `ComprehensionText` med `kind: 'listening'` är samma data som en läsförståelsetext — appen döljer bara orden och läser upp dem i stället. Skriv därför texten så att den fungerar båda vägarna.
 
 ### Nya uttalsövningar — `src/data/sounds.ts`
 
