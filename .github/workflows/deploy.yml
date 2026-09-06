@@ -30,6 +30,12 @@ jobs:
           node-version: 22
           cache: npm
 
+      # enablement: true turns Pages on for the repo automatically, so there is
+      # no manual step in the GitHub settings after creating it.
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
       - run: npm ci
 
       # Fails the deploy on any TypeScript error, so a broken build never
