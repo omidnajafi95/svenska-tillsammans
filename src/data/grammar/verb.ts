@@ -1,0 +1,692 @@
+import type { GrammarRule } from './types';
+
+/**
+ * Verbs - the backbone of the SFI grammar syllabus.
+ *
+ * Swedish is kind here compared to Persian: the verb does not change with the
+ * person (jag går, du går, han går). What it does change with is tense, and
+ * that is where the four conjugation groups matter.
+ */
+export const VERB_RULES: GrammarRule[] = [
+  {
+    id: 'verb-presens',
+    level: 'A',
+    category: 'verb',
+    icon: '⏱️',
+    title: 'Presens - nutid',
+    titleFa: 'زمان حال',
+    summaryFa: 'کاری که همین حالا یا به‌طور معمول انجام می‌شود.',
+    explanationFa: [
+      'در سوئدی فعل با شخص تغییر نمی‌کند. این خبر خوبی است: یک شکل برای همه.',
+      'در فارسی می‌گوییم «می‌روم، می‌روی، می‌رود» — سه شکل مختلف. در سوئدی همه‌شان «går» است.',
+      'زمان حال تقریباً همیشه به «-r» ختم می‌شود.',
+    ],
+    keyPointsFa: [
+      'فعل با «من، تو، او» تغییر نمی‌کند — همیشه یک شکل.',
+      'زمان حال معمولاً به «-r» ختم می‌شود: talar، ringer، bor.',
+      'هم برای «الان» و هم برای «هر روز» به کار می‌رود.',
+    ],
+    examples: [
+      { sv: 'Jag talar svenska.', fa: 'من سوئدی حرف می‌زنم.', highlight: 'talar' },
+      { sv: 'Du talar svenska.', fa: 'تو سوئدی حرف می‌زنی.', highlight: 'talar' },
+      { sv: 'Hon talar svenska.', fa: 'او سوئدی حرف می‌زند.', highlight: 'talar' },
+      { sv: 'Vi bor i Sverige.', fa: 'ما در سوئد زندگی می‌کنیم.', highlight: 'bor' },
+      { sv: 'Barnen sover nu.', fa: 'بچه‌ها الان خوابیده‌اند.', highlight: 'sover' },
+    ],
+    table: {
+      captionFa: 'همان فعل برای همهٔ اشخاص:',
+      headers: ['Person', 'Verb'],
+      rows: [
+        ['jag', 'arbetar'],
+        ['du', 'arbetar'],
+        ['han / hon / den / det', 'arbetar'],
+        ['vi', 'arbetar'],
+        ['ni', 'arbetar'],
+        ['de', 'arbetar'],
+      ],
+    },
+    pitfallFa:
+      'وسوسه نشو که مثل فارسی فعل را برای هر شخص عوض کنی. «jag arbetar» و «de arbetar» کاملاً یکسان‌اند.',
+    exercises: [
+      {
+        kind: 'choice',
+        sentence: 'Jag ___ kaffe varje morgon.',
+        options: ['dricker', 'drickar', 'drick'],
+        answer: 'dricker',
+        explainFa: '«dricka» فعل گروه ۴ است و زمان حالش «dricker» می‌شود.',
+      },
+      {
+        kind: 'choice',
+        sentence: 'Hon ___ i en affär.',
+        options: ['arbetar', 'arbeter', 'arbeta'],
+        answer: 'arbetar',
+        explainFa: '«arbeta» فعل گروه ۱ است: به مصدر فقط «-r» اضافه می‌شود.',
+      },
+      {
+        kind: 'choice',
+        sentence: 'Vi ___ i Göteborg.',
+        options: ['bor', 'bo', 'bors'],
+        answer: 'bor',
+        explainFa: '«bo» فعل کوتاه گروه ۳ است: فقط «-r» می‌گیرد.',
+      },
+      {
+        kind: 'transform',
+        promptFa: 'مصدر را به زمان حال تبدیل کن.',
+        from: 'att läsa',
+        answers: ['läser'],
+        explainFa: '«läsa» گروه ۲ است: «-a» می‌رود و «-er» می‌آید.',
+      },
+      {
+        kind: 'transform',
+        promptFa: 'مصدر را به زمان حال تبدیل کن.',
+        from: 'att prata',
+        answers: ['pratar'],
+        explainFa: 'گروه ۱: مصدر کامل می‌ماند و فقط «-r» اضافه می‌شود.',
+      },
+    ],
+  },
+
+  {
+    id: 'verb-vara-ha',
+    level: 'A',
+    category: 'verb',
+    icon: '🔑',
+    title: 'Vara och ha',
+    titleFa: 'بودن و داشتن',
+    summaryFa: 'دو فعلی که بیش از همه به کار می‌روند — و بی‌قاعده‌اند.',
+    explanationFa: [
+      '«vara» یعنی بودن و «ha» یعنی داشتن. این دو در هر مکالمه‌ای می‌آیند.',
+      'هر دو بی‌قاعده‌اند، پس باید حفظ شوند. خبر خوب: باز هم با شخص تغییر نمی‌کنند.',
+      'در فارسی گاهی فعل «است» را حذف می‌کنیم، ولی در سوئدی هرگز نمی‌شود آن را انداخت.',
+    ],
+    keyPointsFa: [
+      'vara → är (هستم/هستی/است)',
+      'ha → har (دارم/داری/دارد)',
+      'در سوئدی فعل هیچ‌وقت حذف نمی‌شود: «Jag är trött»، نه «Jag trött».',
+    ],
+    examples: [
+      { sv: 'Jag är hungrig.', fa: 'من گرسنه‌ام.', highlight: 'är' },
+      { sv: 'Det är kallt i dag.', fa: 'امروز هوا سرد است.', highlight: 'är' },
+      { sv: 'Vi är hemma.', fa: 'ما خانه هستیم.', highlight: 'är' },
+      { sv: 'Jag har två barn.', fa: 'من دو بچه دارم.', highlight: 'har' },
+      { sv: 'Har du tid?', fa: 'وقت داری؟', highlight: 'Har' },
+    ],
+    table: {
+      headers: ['Infinitiv', 'Presens', 'Preteritum', 'Supinum'],
+      rows: [
+        ['vara', 'är', 'var', 'varit'],
+        ['ha', 'har', 'hade', 'haft'],
+      ],
+    },
+    pitfallFa:
+      'در فارسی «من خسته» بدون فعل قابل فهم است. در سوئدی جمله بدون «är» ناقص است و عجیب شنیده می‌شود.',
+    exercises: [
+      {
+        kind: 'choice',
+        sentence: 'Jag ___ lärare.',
+        options: ['är', 'har', 'blir'],
+        answer: 'är',
+        explainFa: 'شغل و حالت با «vara» بیان می‌شود: «Jag är lärare».',
+      },
+      {
+        kind: 'choice',
+        sentence: 'Hon ___ en röd bil.',
+        options: ['har', 'är', 'hars'],
+        answer: 'har',
+        explainFa: 'مالکیت با «ha» بیان می‌شود.',
+      },
+      {
+        kind: 'choice',
+        sentence: 'Vi ___ trötta efter jobbet.',
+        options: ['är', 'har', 'var'],
+        answer: 'är',
+        explainFa: 'حالت الان = زمان حال «är». «var» زمان گذشته است.',
+      },
+      {
+        kind: 'wordorder',
+        promptFa: 'این جمله را مرتب کن.',
+        answer: ['Jag', 'har', 'ont', 'i', 'huvudet'],
+        fa: 'سرم درد می‌کند.',
+        explainFa: 'درد با «ha ont i ...» گفته می‌شود، نه با «vara».',
+      },
+    ],
+  },
+
+  {
+    id: 'verb-modala',
+    level: 'B',
+    category: 'verb',
+    icon: '🎛️',
+    title: 'Modala hjälpverb',
+    titleFa: 'فعل‌های کمکی',
+    summaryFa: 'kan، ska، vill، måste، får — و بعدشان مصدر بدون «att».',
+    explanationFa: [
+      'فعل‌های کمکی نشان می‌دهند که کاری ممکن، لازم یا خواسته‌شده است.',
+      'قانون مهم: بعد از فعل کمکی، فعل دوم به شکل مصدر می‌آید و «att» نمی‌گیرد.',
+      'این دقیقاً همان جایی است که فارسی‌زبان‌ها اشتباه می‌کنند، چون در فارسی «می‌خواهم بروم» دو فعل صرف‌شده دارد.',
+    ],
+    keyPointsFa: [
+      'kan = می‌توانم · ska = قرار است · vill = می‌خواهم',
+      'måste = باید · får = اجازه دارم · behöver = لازم دارم',
+      'بعد از آن‌ها مصدر بدون «att»: «Jag vill äta»، نه «Jag vill att äta».',
+    ],
+    examples: [
+      { sv: 'Jag kan simma.', fa: 'من می‌توانم شنا کنم.', highlight: 'kan simma' },
+      { sv: 'Vi ska handla i morgon.', fa: 'فردا خرید می‌کنیم.', highlight: 'ska handla' },
+      { sv: 'Hon vill lära sig svenska.', fa: 'او می‌خواهد سوئدی یاد بگیرد.', highlight: 'vill lära' },
+      { sv: 'Du måste betala i dag.', fa: 'امروز باید پرداخت کنی.', highlight: 'måste betala' },
+      { sv: 'Får jag fråga en sak?', fa: 'می‌توانم یک چیزی بپرسم؟', highlight: 'Får' },
+    ],
+    table: {
+      captionFa: 'شکل حال و گذشته:',
+      headers: ['Presens', 'Preteritum', 'Betydelse'],
+      rows: [
+        ['kan', 'kunde', 'می‌توانم'],
+        ['ska', 'skulle', 'قرار است'],
+        ['vill', 'ville', 'می‌خواهم'],
+        ['måste', 'måste', 'باید'],
+        ['får', 'fick', 'اجازه دارم'],
+        ['behöver', 'behövde', 'لازم دارم'],
+      ],
+    },
+    pitfallFa:
+      'هرگز «att» بعد از فعل کمکی نگذار. «Jag vill att gå» غلط است — درستش «Jag vill gå» است.',
+    exercises: [
+      {
+        kind: 'choice',
+        sentence: 'Jag vill ___ en kopp kaffe.',
+        options: ['ha', 'att ha', 'har'],
+        answer: 'ha',
+        explainFa: 'بعد از «vill» مصدر بدون «att» می‌آید.',
+      },
+      {
+        kind: 'choice',
+        sentence: 'Du ___ visa ditt pass.',
+        options: ['måste', 'måsta', 'måster'],
+        answer: 'måste',
+        explainFa: '«måste» هیچ‌وقت «-r» نمی‌گیرد و در گذشته هم همان می‌ماند.',
+      },
+      {
+        kind: 'choice',
+        sentence: 'Vi ___ åka till Stockholm på fredag.',
+        options: ['ska', 'skall att', ' skas'],
+        answer: 'ska',
+        explainFa: '«ska» برای برنامهٔ آینده به کار می‌رود.',
+      },
+      {
+        kind: 'wordorder',
+        promptFa: 'این جمله را مرتب کن.',
+        answer: ['Jag', 'kan', 'inte', 'komma', 'i', 'dag'],
+        fa: 'امروز نمی‌توانم بیایم.',
+        explainFa: '«inte» بین فعل کمکی و مصدر می‌نشیند.',
+      },
+      {
+        kind: 'transform',
+        promptFa: 'جمله را با «måste» بازنویسی کن: «Jag betalar nu.»',
+        from: 'Jag betalar nu.',
+        answers: ['Jag måste betala nu', 'Jag måste betala nu.'],
+        explainFa: 'فعل اصلی بعد از «måste» به مصدر برمی‌گردد: betalar → betala.',
+      },
+    ],
+  },
+
+  {
+    id: 'verb-imperativ',
+    level: 'B',
+    category: 'verb',
+    icon: '👉',
+    title: 'Imperativ - uppmaning',
+    titleFa: 'فعل امر',
+    summaryFa: 'وقتی می‌خواهی از کسی بخواهی کاری بکند.',
+    explanationFa: [
+      'شکل امر برای دستور، خواهش و راهنمایی به کار می‌رود.',
+      'در گروه ۱، شکل امر همان مصدر است: «Prata långsamt!»',
+      'در بقیهٔ گروه‌ها «-a» از مصدر حذف می‌شود: läsa → Läs!',
+      'برای مؤدبانه شدن کافی است «tack» یا «snälla» اضافه کنی.',
+    ],
+    keyPointsFa: [
+      'گروه ۱: مصدر بدون تغییر — Tala! Öppna! Vänta!',
+      'گروه ۲ و ۴: «-a» می‌رود — Läs! Kom! Skriv!',
+      'با «tack» مؤدبانه می‌شود: «Vänta lite, tack.»',
+    ],
+    examples: [
+      { sv: 'Vänta lite!', fa: 'کمی صبر کن!', highlight: 'Vänta' },
+      { sv: 'Kom hit!', fa: 'بیا اینجا!', highlight: 'Kom' },
+      { sv: 'Läs texten, tack.', fa: 'لطفاً متن را بخوان.', highlight: 'Läs' },
+      { sv: 'Skriv ditt namn här.', fa: 'اسمت را اینجا بنویس.', highlight: 'Skriv' },
+      { sv: 'Var inte orolig!', fa: 'نگران نباش!', highlight: 'Var inte' },
+    ],
+    table: {
+      headers: ['Infinitiv', 'Imperativ', 'Grupp'],
+      rows: [
+        ['tala', 'Tala!', '1'],
+        ['öppna', 'Öppna!', '1'],
+        ['läsa', 'Läs!', '2'],
+        ['köpa', 'Köp!', '2'],
+        ['komma', 'Kom!', '4'],
+        ['vara', 'Var!', 'oregelbunden'],
+      ],
+    },
+    pitfallFa: 'در فارسی «بیا» کوتاه است؛ در سوئدی هم همین‌طور — «Kom!» نه «Komma!».',
+    exercises: [
+      {
+        kind: 'choice',
+        sentence: '___ dörren, tack!',
+        options: ['Stäng', 'Stänga', 'Stänger'],
+        answer: 'Stäng',
+        explainFa: 'گروه ۲: «-a» از «stänga» حذف می‌شود.',
+      },
+      {
+        kind: 'choice',
+        sentence: '___ långsamt, snälla.',
+        options: ['Prata', 'Prat', 'Pratar'],
+        answer: 'Prata',
+        explainFa: 'گروه ۱: شکل امر همان مصدر است.',
+      },
+      {
+        kind: 'transform',
+        promptFa: 'به شکل امر بنویس: «att lyssna»',
+        from: 'att lyssna',
+        answers: ['lyssna', 'Lyssna', 'Lyssna!'],
+        explainFa: 'گروه ۱، پس مصدر بدون تغییر می‌ماند.',
+      },
+    ],
+  },
+
+  {
+    id: 'verb-preteritum',
+    level: 'C',
+    category: 'verb',
+    icon: '⏪',
+    title: 'Preteritum - dåtid',
+    titleFa: 'زمان گذشته',
+    summaryFa: 'کاری که تمام شده و زمانش مشخص است: i går, förra veckan.',
+    explanationFa: [
+      'زمان گذشته برای کاری است که در گذشته تمام شده و معمولاً زمانش گفته می‌شود.',
+      'شکل آن به گروه فعل بستگی دارد. چهار گروه وجود دارد و ارزش دارد که جدول را حفظ کنی.',
+      'گروه ۴ بی‌قاعده است — این‌ها را باید تک‌تک یاد گرفت، ولی پرکاربردترین‌ها فقط حدود سی فعل‌اند.',
+    ],
+    keyPointsFa: [
+      'گروه ۱: -ade → talade، arbetade',
+      'گروه ۲: -de یا -te → ringde، köpte',
+      'گروه ۳: -dde → bodde',
+      'گروه ۴: بی‌قاعده → drack، gick، var',
+    ],
+    examples: [
+      { sv: 'I går arbetade jag hemma.', fa: 'دیروز خانه کار کردم.', highlight: 'arbetade' },
+      { sv: 'Vi köpte bröd på vägen.', fa: 'سر راه نان خریدیم.', highlight: 'köpte' },
+      { sv: 'Hon bodde i Iran förut.', fa: 'او قبلاً در ایران زندگی می‌کرد.', highlight: 'bodde' },
+      { sv: 'Jag drack te till frukost.', fa: 'برای صبحانه چای نوشیدم.', highlight: 'drack' },
+      { sv: 'Det var kallt förra veckan.', fa: 'هفتهٔ پیش هوا سرد بود.', highlight: 'var' },
+    ],
+    table: {
+      captionFa: 'چهار گروه فعل:',
+      headers: ['Grupp', 'Infinitiv', 'Presens', 'Preteritum', 'Supinum'],
+      rows: [
+        ['1', 'tala', 'talar', 'talade', 'talat'],
+        ['2a', 'ringa', 'ringer', 'ringde', 'ringt'],
+        ['2b', 'köpa', 'köper', 'köpte', 'köpt'],
+        ['3', 'bo', 'bor', 'bodde', 'bott'],
+        ['4', 'dricka', 'dricker', 'drack', 'druckit'],
+      ],
+    },
+    pitfallFa:
+      'در فارسی گذشتهٔ ساده و استمراری فرق دارند («رفتم» / «می‌رفتم»). سوئدی برای هر دو همان preteritum را به کار می‌برد.',
+    exercises: [
+      {
+        kind: 'choice',
+        sentence: 'I går ___ jag en bok.',
+        options: ['läste', 'läsade', 'läsde'],
+        answer: 'läste',
+        explainFa: '«läsa» گروه ۲b است و «-te» می‌گیرد.',
+      },
+      {
+        kind: 'choice',
+        sentence: 'Förra året ___ vi till Sverige.',
+        options: ['flyttade', 'flyttde', 'flytte'],
+        answer: 'flyttade',
+        explainFa: '«flytta» گروه ۱ است و «-ade» می‌گیرد.',
+      },
+      {
+        kind: 'choice',
+        sentence: 'Han ___ hem klockan sex.',
+        options: ['gick', 'gådde', 'gåade'],
+        answer: 'gick',
+        explainFa: '«gå» بی‌قاعده است: gå – gick – gått.',
+      },
+      {
+        kind: 'transform',
+        promptFa: 'به زمان گذشته بنویس: «Jag arbetar mycket.»',
+        from: 'Jag arbetar mycket.',
+        answers: ['Jag arbetade mycket', 'Jag arbetade mycket.'],
+        explainFa: 'گروه ۱: arbetar → arbetade.',
+      },
+      {
+        kind: 'transform',
+        promptFa: 'به زمان گذشته بنویس: «Vi är hemma.»',
+        from: 'Vi är hemma.',
+        answers: ['Vi var hemma', 'Vi var hemma.'],
+        explainFa: '«vara» بی‌قاعده است: är → var.',
+      },
+    ],
+  },
+
+  {
+    id: 'verb-perfekt',
+    level: 'C',
+    category: 'verb',
+    icon: '✅',
+    title: 'Perfekt - har + supinum',
+    titleFa: 'ماضی نقلی',
+    summaryFa: 'کاری که تمام شده ولی زمانش مهم نیست — یا تا حالا ادامه داشته.',
+    explanationFa: [
+      'ماضی نقلی با «har» و شکل supinum ساخته می‌شود: «Jag har bott här i två år.»',
+      'فرق آن با preteritum مهم است: اگر زمان دقیق را بگویی (i går, 2019)، preteritum لازم است.',
+      'اگر زمان مهم نباشد یا کار تا حالا ادامه داشته باشد، perfekt درست است.',
+    ],
+    keyPointsFa: [
+      'ساختار: har + supinum (talat، ringt، köpt، bott، druckit)',
+      'با «i går» یا سالِ مشخص → preteritum، نه perfekt.',
+      'با «aldrig»، «redan»، «i två år» → perfekt.',
+    ],
+    examples: [
+      { sv: 'Jag har bott här i två år.', fa: 'دو سال است اینجا زندگی می‌کنم.', highlight: 'har bott' },
+      { sv: 'Har du ätit?', fa: 'غذا خورده‌ای؟', highlight: 'Har' },
+      { sv: 'Hon har aldrig varit i Sverige.', fa: 'او هرگز در سوئد نبوده است.', highlight: 'har' },
+      { sv: 'Vi har redan betalat.', fa: 'ما قبلاً پرداخت کرده‌ایم.', highlight: 'har' },
+      { sv: 'I går åt jag fisk.', fa: 'دیروز ماهی خوردم.', highlight: 'åt' },
+    ],
+    table: {
+      captionFa: 'مقایسه:',
+      headers: ['Tid', 'Form', 'Exempel'],
+      rows: [
+        ['i går, 2020, förra veckan', 'preteritum', 'Jag åt fisk i går.'],
+        ['aldrig, redan, ännu inte', 'perfekt', 'Jag har aldrig ätit fisk.'],
+        ['i två år (fortsätter)', 'perfekt', 'Jag har bott här i två år.'],
+      ],
+    },
+    pitfallFa:
+      'اگر زمان دقیق در جمله هست، perfekt نگو. «Jag har ätit i går» غلط است — درستش «Jag åt i går» است.',
+    exercises: [
+      {
+        kind: 'choice',
+        sentence: 'Jag har ___ i Sverige i tre år.',
+        options: ['bott', 'bodde', 'bor'],
+        answer: 'bott',
+        explainFa: 'بعد از «har» شکل supinum می‌آید: bo – bodde – bott.',
+      },
+      {
+        kind: 'choice',
+        sentence: 'I går ___ jag på bio.',
+        options: ['var', 'har varit', 'är'],
+        answer: 'var',
+        explainFa: 'با «i går» زمان دقیق داریم، پس preteritum لازم است.',
+      },
+      {
+        kind: 'choice',
+        sentence: 'Hon har ___ svenska i ett år.',
+        options: ['läst', 'läste', 'läser'],
+        answer: 'läst',
+        explainFa: 'supinum فعل «läsa» شکل «läst» است.',
+      },
+      {
+        kind: 'wordorder',
+        promptFa: 'این جمله را مرتب کن.',
+        answer: ['Har', 'du', 'redan', 'ätit', 'lunch'],
+        fa: 'ناهار خورده‌ای؟',
+        explainFa: 'در سؤال، «har» اول می‌آید و supinum آخر می‌ماند.',
+      },
+    ],
+  },
+
+  {
+    id: 'verb-futurum',
+    level: 'C',
+    category: 'verb',
+    icon: '⏩',
+    title: 'Futurum - framtid',
+    titleFa: 'زمان آینده',
+    summaryFa: 'ska، kommer att، یا فقط زمان حال با یک قید زمان.',
+    explanationFa: [
+      'سوئدی سه راه برای گفتن آینده دارد و انتخاب بین آن‌ها معنی را کمی عوض می‌کند.',
+      '«ska» وقتی است که خودت تصمیم گرفته‌ای یا برنامه‌ای هست.',
+      '«kommer att» وقتی است که چیزی به‌هرحال اتفاق می‌افتد، بدون تصمیم کسی.',
+      'و خیلی وقت‌ها فقط زمان حال با یک قید زمان کافی است — درست مثل فارسی «فردا می‌روم».',
+    ],
+    keyPointsFa: [
+      'ska + مصدر → تصمیم یا برنامه: «Jag ska handla i morgon.»',
+      'kommer att + مصدر → پیش‌بینی: «Det kommer att regna.»',
+      'زمان حال + قید زمان → «Bussen går klockan sju.»',
+    ],
+    examples: [
+      { sv: 'Jag ska handla i morgon.', fa: 'فردا خرید می‌کنم.', highlight: 'ska handla' },
+      { sv: 'Det kommer att regna i kväll.', fa: 'امشب باران می‌آید.', highlight: 'kommer att regna' },
+      { sv: 'Tåget går klockan åtta.', fa: 'قطار ساعت هشت می‌رود.', highlight: 'går' },
+      { sv: 'Vi ska träffas på fredag.', fa: 'جمعه همدیگر را می‌بینیم.', highlight: 'ska träffas' },
+    ],
+    pitfallFa:
+      '«kommer att» همیشه «att» می‌خواهد، ولی «ska» هرگز. «Jag ska att gå» غلط است.',
+    exercises: [
+      {
+        kind: 'choice',
+        sentence: 'Jag ___ börja en kurs nästa månad.',
+        options: ['ska', 'ska att', 'kommer'],
+        answer: 'ska',
+        explainFa: 'تصمیم خودت است، و «ska» بدون «att» می‌آید.',
+      },
+      {
+        kind: 'choice',
+        sentence: 'Det ___ att bli kallt i vinter.',
+        options: ['kommer', 'ska', 'blir'],
+        answer: 'kommer',
+        explainFa: 'پیش‌بینی، پس «kommer att».',
+      },
+      {
+        kind: 'wordorder',
+        promptFa: 'این جمله را مرتب کن.',
+        answer: ['Vi', 'ska', 'resa', 'till', 'Iran', 'i', 'sommar'],
+        fa: 'تابستان به ایران سفر می‌کنیم.',
+        explainFa: 'بعد از «ska» مصدر می‌آید و قید زمان آخر می‌نشیند.',
+      },
+    ],
+  },
+
+  {
+    id: 'verb-reflexiva',
+    level: 'D',
+    category: 'verb',
+    icon: '🪞',
+    title: 'Reflexiva verb',
+    titleFa: 'فعل‌های انعکاسی',
+    summaryFa: 'وقتی کار روی خودِ فاعل انجام می‌شود: tvätta sig, känna sig.',
+    explanationFa: [
+      'بعضی فعل‌ها در سوئدی همیشه با ضمیر انعکاسی می‌آیند: «Jag tvättar mig».',
+      'ضمیر با شخص عوض می‌شود: mig, dig, sig, oss, er, sig.',
+      'خیلی از این فعل‌ها در فارسی ضمیر نمی‌خواهند، و همین باعث می‌شود فراموش شوند.',
+    ],
+    keyPointsFa: [
+      'jag → mig · du → dig · han/hon/de → sig',
+      'vi → oss · ni → er',
+      'känna sig = احساس کردن · lära sig = یاد گرفتن · sätta sig = نشستن',
+    ],
+    examples: [
+      { sv: 'Jag känner mig trött.', fa: 'احساس خستگی می‌کنم.', highlight: 'mig' },
+      { sv: 'Hon lär sig svenska.', fa: 'او سوئدی یاد می‌گیرد.', highlight: 'sig' },
+      { sv: 'Sätt dig här!', fa: 'اینجا بنشین!', highlight: 'dig' },
+      { sv: 'Vi skyndar oss.', fa: 'عجله می‌کنیم.', highlight: 'oss' },
+      { sv: 'Barnen tvättar sig.', fa: 'بچه‌ها خودشان را می‌شویند.', highlight: 'sig' },
+    ],
+    table: {
+      headers: ['Person', 'Reflexivt pronomen', 'Exempel'],
+      rows: [
+        ['jag', 'mig', 'Jag lär mig'],
+        ['du', 'dig', 'Du lär dig'],
+        ['han / hon / den / det', 'sig', 'Hon lär sig'],
+        ['vi', 'oss', 'Vi lär oss'],
+        ['ni', 'er', 'Ni lär er'],
+        ['de', 'sig', 'De lär sig'],
+      ],
+    },
+    pitfallFa:
+      'ضمیر را جا ننداز. «Jag lär svenska» یعنی «من به کسی سوئدی یاد می‌دهم» — معنی کاملاً عوض می‌شود.',
+    exercises: [
+      {
+        kind: 'choice',
+        sentence: 'Jag lär ___ svenska varje dag.',
+        options: ['mig', 'sig', 'dig'],
+        answer: 'mig',
+        explainFa: 'فاعل «jag» است، پس ضمیر «mig» می‌شود.',
+      },
+      {
+        kind: 'choice',
+        sentence: 'De känner ___ nöjda.',
+        options: ['sig', 'dem', 'oss'],
+        answer: 'sig',
+        explainFa: 'سوم شخص، چه مفرد چه جمع، «sig» می‌گیرد.',
+      },
+      {
+        kind: 'choice',
+        sentence: 'Vi måste skynda ___.',
+        options: ['oss', 'sig', 'er'],
+        answer: 'oss',
+        explainFa: 'فاعل «vi» است، پس «oss».',
+      },
+      {
+        kind: 'transform',
+        promptFa: 'با «du» بازنویسی کن: «Jag känner mig glad.»',
+        from: 'Jag känner mig glad.',
+        answers: ['Du känner dig glad', 'Du känner dig glad.'],
+        explainFa: 'با تغییر فاعل، ضمیر انعکاسی هم عوض می‌شود: mig → dig.',
+      },
+    ],
+  },
+
+  {
+    id: 'verb-partikelverb',
+    level: 'D',
+    category: 'verb',
+    icon: '🧲',
+    title: 'Partikelverb',
+    titleFa: 'فعل‌های مرکب',
+    summaryFa: 'فعل + یک کلمهٔ کوچک که معنی را کاملاً عوض می‌کند.',
+    explanationFa: [
+      'مثل انگلیسی، سوئدی هم فعل‌هایی دارد که با یک ذره معنی تازه‌ای می‌گیرند.',
+      '«tycka» یعنی نظر داشتن، ولی «tycka om» یعنی دوست داشتن. کلمهٔ کوچک همه چیز را عوض می‌کند.',
+      'ذره همیشه تکیه (استرس) می‌گیرد و در جملهٔ ساده بعد از فعل می‌آید.',
+    ],
+    keyPointsFa: [
+      'tycka om = دوست داشتن · komma ihåg = به یاد آوردن',
+      'stänga av = خاموش کردن · slå på = روشن کردن',
+      'ذره را نمی‌شود جدا حفظ کرد — کل عبارت را با هم یاد بگیر.',
+    ],
+    examples: [
+      { sv: 'Jag tycker om kaffe.', fa: 'قهوه دوست دارم.', highlight: 'tycker om' },
+      { sv: 'Kommer du ihåg mig?', fa: 'مرا به یاد داری؟', highlight: 'ihåg' },
+      { sv: 'Stäng av spisen!', fa: 'اجاق را خاموش کن!', highlight: 'Stäng av' },
+      { sv: 'Hon tar hand om barnen.', fa: 'او از بچه‌ها مراقبت می‌کند.', highlight: 'tar hand om' },
+      { sv: 'Vi går ut i kväll.', fa: 'امشب بیرون می‌رویم.', highlight: 'går ut' },
+    ],
+    table: {
+      headers: ['Partikelverb', 'Betydelse'],
+      rows: [
+        ['tycka om', 'دوست داشتن'],
+        ['komma ihåg', 'به یاد آوردن'],
+        ['stänga av', 'خاموش کردن'],
+        ['slå på', 'روشن کردن'],
+        ['ta hand om', 'مراقبت کردن'],
+        ['gå ut', 'بیرون رفتن'],
+        ['känna igen', 'شناختن'],
+        ['hälsa på', 'به دیدن رفتن'],
+      ],
+    },
+    pitfallFa:
+      'ذره را از فعل جدا نکن و آخر جمله نگذار مثل انگلیسی. در سوئدی «Jag tycker om dig» درست است، نه «Jag tycker dig om».',
+    exercises: [
+      {
+        kind: 'choice',
+        sentence: 'Jag tycker ___ att laga mat.',
+        options: ['om', 'på', 'av'],
+        answer: 'om',
+        explainFa: '«tycka om» یعنی دوست داشتن.',
+      },
+      {
+        kind: 'choice',
+        sentence: 'Kan du stänga ___ tv:n?',
+        options: ['av', 'om', 'ut'],
+        answer: 'av',
+        explainFa: '«stänga av» یعنی خاموش کردن.',
+      },
+      {
+        kind: 'wordorder',
+        promptFa: 'این جمله را مرتب کن.',
+        answer: ['Jag', 'kommer', 'inte', 'ihåg', 'hans', 'namn'],
+        fa: 'اسمش را به یاد نمی‌آورم.',
+        explainFa: '«inte» بین فعل و ذره می‌نشیند: kommer inte ihåg.',
+      },
+    ],
+  },
+
+  {
+    id: 'verb-passiv',
+    level: 'D',
+    category: 'verb',
+    icon: '🔄',
+    title: 'Passiv form',
+    titleFa: 'جملهٔ مجهول',
+    summaryFa: 'وقتی مهم نیست چه کسی کار را کرده: «Dörren stängs klockan sex.»',
+    explanationFa: [
+      'در جملهٔ مجهول، کارِ انجام‌شده مهم است، نه کسی که آن را کرده.',
+      'ساده‌ترین راه در سوئدی افزودن «-s» به فعل است: stänger → stängs.',
+      'راه دوم «bli + perfekt particip» است، که بیشتر برای یک اتفاق مشخص به کار می‌رود.',
+      'در نامه‌های اداری و اعلان‌ها این شکل خیلی زیاد دیده می‌شود — برای SFI D مهم است.',
+    ],
+    keyPointsFa: [
+      's-form: Affären öppnas klockan nio.',
+      'bli-form: Dörren blev stängd.',
+      'در متن‌های رسمی و تابلوها بیشتر s-form می‌بینی.',
+    ],
+    examples: [
+      { sv: 'Affären öppnas klockan nio.', fa: 'مغازه ساعت نه باز می‌شود.', highlight: 'öppnas' },
+      { sv: 'Maten serveras klockan tolv.', fa: 'غذا ساعت دوازده سرو می‌شود.', highlight: 'serveras' },
+      { sv: 'Brevet skickades i går.', fa: 'نامه دیروز فرستاده شد.', highlight: 'skickades' },
+      { sv: 'Cykeln blev stulen.', fa: 'دوچرخه دزدیده شد.', highlight: 'blev stulen' },
+    ],
+    table: {
+      headers: ['Aktiv', 'Passiv (s-form)'],
+      rows: [
+        ['Vi öppnar affären.', 'Affären öppnas.'],
+        ['De serverar maten.', 'Maten serveras.'],
+        ['Jag skickade brevet.', 'Brevet skickades.'],
+        ['Man säljer biljetter här.', 'Biljetter säljs här.'],
+      ],
+    },
+    pitfallFa:
+      'در زمان حال، «-r» می‌رود و «-s» می‌آید: öppnar → öppnas. ننویس «öppnars».',
+    exercises: [
+      {
+        kind: 'choice',
+        sentence: 'Biljetter ___ vid ingången.',
+        options: ['säljs', 'säljer', 'säljars'],
+        answer: 'säljs',
+        explainFa: 'شکل مجهول: säljer → säljs.',
+      },
+      {
+        kind: 'choice',
+        sentence: 'Maten ___ klockan tolv varje dag.',
+        options: ['serveras', 'serverar', 'serverads'],
+        answer: 'serveras',
+        explainFa: 'زمان حال مجهول: serverar → serveras.',
+      },
+      {
+        kind: 'transform',
+        promptFa: 'به شکل مجهول بنویس: «Man stänger dörren klockan sex.»',
+        from: 'Man stänger dörren klockan sex.',
+        answers: [
+          'Dörren stängs klockan sex',
+          'Dörren stängs klockan sex.',
+        ],
+        explainFa: 'مفعول فاعل می‌شود و فعل «-s» می‌گیرد.',
+      },
+    ],
+  },
+];

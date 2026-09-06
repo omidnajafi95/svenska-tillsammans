@@ -51,10 +51,9 @@ export function DialogueList() {
  * accepted and moves the conversation on - being understood is the goal, not
  * perfect diction. Below that she is invited (not told off) to pick an option.
  */
-export function DialoguePlayer() {
+function DialoguePlayerView({ dialogueId }: { dialogueId?: string }) {
   const t = useT();
   const lang = useLang();
-  const { dialogueId } = useParams<{ dialogueId: string }>();
   const dialogue = dialogueId ? findDialogue(dialogueId) : undefined;
   const canListen = useCanListen();
   const { speak } = useSpeech();
@@ -283,4 +282,13 @@ export function DialoguePlayer() {
       )}
     </AppShell>
   );
+}
+
+/** Public route component: see the comment inside. */
+export function DialoguePlayer() {
+  const { dialogueId } = useParams<{ dialogueId: string }>();
+  // Remounting when the id changes resets every piece of state below.
+  // React Router reuses the same component instance for two ids on the same
+  // route, so without this a half-finished exercise leaks into the next one.
+  return <DialoguePlayerView key={dialogueId ?? 'none'} dialogueId={dialogueId} />;
 }

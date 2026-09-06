@@ -30,10 +30,9 @@ export function PhraseCategories() {
 }
 
 /** All phrases in one category, with a small search box. */
-export function PhraseList() {
+function PhraseListView({ categoryId }: { categoryId?: string }) {
   const t = useT();
   const lang = useLang();
-  const { categoryId } = useParams<{ categoryId: string }>();
   const { markPhrasePractised } = useProgress();
   const [query, setQuery] = useState('');
 
@@ -93,4 +92,13 @@ export function PhraseList() {
       )}
     </AppShell>
   );
+}
+
+/** Public route component: see the comment inside. */
+export function PhraseList() {
+  const { categoryId } = useParams<{ categoryId: string }>();
+  // Remounting when the id changes resets every piece of state below.
+  // React Router reuses the same component instance for two ids on the same
+  // route, so without this a half-finished exercise leaks into the next one.
+  return <PhraseListView key={categoryId ?? 'none'} categoryId={categoryId} />;
 }

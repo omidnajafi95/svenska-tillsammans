@@ -124,6 +124,20 @@ export function Home() {
           subtitle={t.modules.dialogues.subtitle}
           ariaLabel={t.a11y.openModule(t.modules.dialogues.title)}
         />
+        <TileLink
+          to="/grammatik"
+          icon="📐"
+          title={t.modules.grammar.title}
+          subtitle={t.modules.grammar.subtitle}
+          ariaLabel={t.a11y.openModule(t.modules.grammar.title)}
+        />
+        <TileLink
+          to="/texter"
+          icon="📖"
+          title={t.modules.texts.title}
+          subtitle={t.modules.texts.subtitle}
+          ariaLabel={t.a11y.openModule(t.modules.texts.title)}
+        />
       </div>
 
       <div className="mt-6 grid grid-cols-2 gap-3">

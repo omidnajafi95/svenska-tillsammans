@@ -27,6 +27,10 @@ export interface DayActivity {
   pronunciationAttempts: number;
   pronunciationScoreSum: number;
   dialogues: number;
+  /** Grammar exercises answered that day. */
+  grammar: number;
+  /** Reading/listening questions answered that day. */
+  texts: number;
   /** True once the guided "dagens pass" was completed that day. */
   sessionDone: boolean;
 }
@@ -42,6 +46,10 @@ export interface Progress {
   dialoguesCompleted: string[];
   /** Per-sound attempt counts for the pronunciation lab. */
   soundAttempts: Record<string, number>;
+  /** Grammar rule id -> best score (0-100) on its exercises. */
+  grammarScores: Record<string, number>;
+  /** Reading/listening text ids answered at least once. */
+  textsCompleted: string[];
 }
 
 const EMPTY_DAY: DayActivity = {
@@ -50,6 +58,8 @@ const EMPTY_DAY: DayActivity = {
   pronunciationAttempts: 0,
   pronunciationScoreSum: 0,
   dialogues: 0,
+  grammar: 0,
+  texts: 0,
   sessionDone: false,
 };
 
@@ -61,6 +71,8 @@ const DEFAULT_PROGRESS: Progress = {
   phrasesSeen: [],
   dialoguesCompleted: [],
   soundAttempts: {},
+  grammarScores: {},
+  textsCompleted: [],
 };
 
 interface ProgressContextValue {
@@ -75,6 +87,9 @@ interface ProgressContextValue {
   markPhrasePractised: (phraseId: string) => void;
   recordPronunciation: (soundId: string, score: number) => void;
   markDialogueCompleted: (dialogueId: string) => void;
+  /** Record the result of a grammar drill; keeps the best score. */
+  recordGrammar: (ruleId: string, score: number, answered: number) => void;
+  markTextCompleted: (textId: string) => void;
   markSessionDone: () => void;
   /** Re-read from storage - used after importing a backup file. */
   reload: () => void;
@@ -227,6 +242,34 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     [updateDay],
   );
 
+  const recordGrammar = useCallback(
+    (ruleId: string, score: number, answered: number) => {
+      setProgress((prev) => ({
+        ...prev,
+        grammarScores: {
+          ...prev.grammarScores,
+          // Keep her best result - a drill retaken and half-finished should
+          // never look like she got worse.
+          [ruleId]: Math.max(prev.grammarScores[ruleId] ?? 0, score),
+        },
+      }));
+      updateDay((day) => ({ ...day, grammar: day.grammar + answered }));
+    },
+    [updateDay],
+  );
+
+  const markTextCompleted = useCallback(
+    (textId: string) => {
+      setProgress((prev) =>
+        prev.textsCompleted.includes(textId)
+          ? prev
+          : { ...prev, textsCompleted: [...prev.textsCompleted, textId] },
+      );
+      updateDay((day) => ({ ...day, texts: day.texts + 1 }));
+    },
+    [updateDay],
+  );
+
   const markSessionDone = useCallback(() => {
     updateDay((day) => ({ ...day, sessionDone: true }));
   }, [updateDay]);
@@ -256,6 +299,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       markPhrasePractised,
       recordPronunciation,
       markDialogueCompleted,
+      recordGrammar,
+      markTextCompleted,
       markSessionDone,
       reload,
       resetAll,
@@ -270,6 +315,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       markPhrasePractised,
       recordPronunciation,
       markDialogueCompleted,
+      recordGrammar,
+      markTextCompleted,
       markSessionDone,
       reload,
       resetAll,

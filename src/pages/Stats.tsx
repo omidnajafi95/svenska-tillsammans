@@ -2,6 +2,8 @@ import { AppShell } from '../components/AppShell';
 import { Card } from '../components/ui';
 import { useProgress } from '../context/ProgressContext';
 import { ALL_PHRASES } from '../data/phrases';
+import { GRAMMAR_RULES } from '../data/grammar';
+import { COMPREHENSION_TEXTS } from '../data/texts';
 import { ALL_WORDS } from '../data/words';
 import { useT } from '../i18n';
 import { addDays } from '../lib/date';
@@ -16,6 +18,8 @@ export function Stats() {
   const { progress, srs, today } = useProgress();
 
   const deck = summarizeDeck(ALL_WORDS, srs, today);
+  // A grammar lesson counts as done at 80 % - the same bar the drill uses.
+  const grammarDone = GRAMMAR_RULES.filter((r) => (progress.grammarScores[r.id] ?? 0) >= 80).length;
 
   const days = Object.values(progress.days);
   const totalReviews = days.reduce((sum, day) => sum + day.reviews, 0);
@@ -27,7 +31,9 @@ export function Stats() {
   const week = Array.from({ length: 7 }, (_, i) => {
     const key = addDays(today, i - 6);
     const day = progress.days[key];
-    const activity = day ? day.reviews + day.phrases + day.pronunciationAttempts : 0;
+    const activity = day
+      ? day.reviews + day.phrases + day.pronunciationAttempts + day.grammar + day.texts
+      : 0;
     return { key, activity };
   });
   const weekMax = Math.max(1, ...week.map((d) => d.activity));
@@ -48,6 +54,11 @@ export function Stats() {
     { label: t.stats.pronunciationAttempts, value: t.meta.num(attempts) },
     { label: t.stats.averageScore, value: attempts > 0 ? t.common.percent(averageScore) : '—' },
     { label: t.stats.dialoguesDone, value: t.meta.num(progress.dialoguesCompleted.length) },
+    { label: t.stats.grammarDone, value: t.common.counter(grammarDone, GRAMMAR_RULES.length) },
+    {
+      label: t.stats.textsDone,
+      value: t.common.counter(progress.textsCompleted.length, COMPREHENSION_TEXTS.length),
+    },
   ];
 
   return (

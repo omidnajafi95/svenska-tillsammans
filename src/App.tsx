@@ -6,11 +6,13 @@ import { I18nProvider } from './i18n';
 import { DailySession } from './pages/DailySession';
 import { DialogueList, DialoguePlayer } from './pages/Dialogues';
 import { Flashcards } from './pages/Flashcards';
+import { GrammarIndex, GrammarLesson } from './pages/Grammar';
 import { Home } from './pages/Home';
 import { PhraseCategories, PhraseList } from './pages/Phrases';
 import { PronunciationDrill, PronunciationSounds } from './pages/Pronunciation';
 import { Settings } from './pages/Settings';
 import { Stats } from './pages/Stats';
+import { TextExercise, TextList } from './pages/Texts';
 
 /**
  * Routing uses HashRouter on purpose: the build is a plain static bundle, and
@@ -30,6 +32,12 @@ function AppRoutes() {
 
       <Route path="/uttal" element={<PronunciationSounds />} />
       <Route path="/uttal/:soundId" element={<PronunciationDrill />} />
+
+      <Route path="/grammatik" element={<GrammarIndex />} />
+      <Route path="/grammatik/:ruleId" element={<GrammarLesson />} />
+
+      <Route path="/texter" element={<TextList />} />
+      <Route path="/texter/:textId" element={<TextExercise />} />
 
       <Route path="/samtal" element={<DialogueList />} />
       <Route path="/samtal/:dialogueId" element={<DialoguePlayer />} />

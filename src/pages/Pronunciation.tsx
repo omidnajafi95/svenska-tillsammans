@@ -47,9 +47,8 @@ export function PronunciationSounds() {
  * app plays one of a minimal pair and she picks which one she heard. Same
  * learning goal, no dead buttons.
  */
-export function PronunciationDrill() {
+function PronunciationDrillView({ soundId }: { soundId?: string }) {
   const t = useT();
-  const { soundId } = useParams<{ soundId: string }>();
   const drill = soundId ? findSound(soundId) : undefined;
   const canListen = useCanListen();
   const { speak, capabilities } = useSpeech();
@@ -338,4 +337,13 @@ export function PronunciationDrill() {
       </section>
     </AppShell>
   );
+}
+
+/** Public route component: see the comment inside. */
+export function PronunciationDrill() {
+  const { soundId } = useParams<{ soundId: string }>();
+  // Remounting when the id changes resets every piece of state below.
+  // React Router reuses the same component instance for two ids on the same
+  // route, so without this a half-finished exercise leaks into the next one.
+  return <PronunciationDrillView key={soundId ?? 'none'} soundId={soundId} />;
 }
