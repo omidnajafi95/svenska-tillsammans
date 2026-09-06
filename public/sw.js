@@ -40,6 +40,34 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+/**
+ * The page tells us which assets it actually loaded.
+ *
+ * Vite hashes filenames, so a hard-coded precache list would rot on every
+ * build. And on a very first visit the JS and CSS are fetched *before* this
+ * worker takes control, so the fetch handler never sees them - meaning a
+ * learner who opens the app once and then loses connectivity would get a blank
+ * page. The page posts its resource list here as soon as we are active.
+ */
+self.addEventListener('message', (event) => {
+  const data = event.data;
+  if (!data || data.type !== 'CACHE_URLS' || !Array.isArray(data.urls)) return;
+
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        data.urls.map((url) =>
+          cache
+            .match(url)
+            // Never re-download something already cached, and never let one
+            // failed asset reject the whole batch.
+            .then((hit) => (hit ? null : cache.add(url).catch(() => null))),
+        ),
+      ),
+    ),
+  );
+});
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
