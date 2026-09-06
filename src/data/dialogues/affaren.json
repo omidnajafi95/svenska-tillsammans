@@ -1,0 +1,157 @@
+{
+  "id": "affaren",
+  "icon": "🛒",
+  "fa": "در مغازهٔ خواربار",
+  "sv": "I mataffären",
+  "introFa": "می‌خواهی سیب بخری و نمی‌دانی کجاست. از فروشنده می‌پرسی.",
+  "difficulty": "easy",
+  "startNode": "n1",
+  "nodes": [
+    {
+      "id": "n1",
+      "partnerSv": "Hej! Kan jag hjälpa dig med något?",
+      "partnerFa": "سلام! می‌توانم کمکت کنم؟",
+      "partnerFahint": "هِی! کان یا یِلپا دِی مِد نُگُت",
+      "options": [
+        {
+          "sv": "Hej! Var finns äpplen?",
+          "fa": "سلام! سیب کجاست؟",
+          "fahint": "هِی! وار فینس اَپلن",
+          "next": "n2",
+          "keywords": ["var", "äpplen"]
+        },
+        {
+          "sv": "Ja tack, jag letar efter bröd.",
+          "fa": "بله ممنون، دنبال نان می‌گردم.",
+          "fahint": "یا تَک، یا لیتار افتر برؤد",
+          "next": "n2",
+          "keywords": ["letar", "bröd"]
+        },
+        {
+          "sv": "Nej tack, jag tittar bara.",
+          "fa": "نه ممنون، فقط نگاه می‌کنم.",
+          "fahint": "نِی تَک، یا تیتار بارا",
+          "next": "n2b",
+          "keywords": ["nej", "tittar"]
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "partnerSv": "Det finns i gången där borta, till höger.",
+      "partnerFa": "در آن راهرو، سمت راست است.",
+      "partnerFahint": "دِ فینس ای گُنگن دَر بُرتا، تیل هؤگر",
+      "options": [
+        {
+          "sv": "Tack så mycket!",
+          "fa": "خیلی ممنون!",
+          "fahint": "تَک سُ مؤکه",
+          "next": "n3",
+          "keywords": ["tack"]
+        },
+        {
+          "sv": "Hur mycket kostar det?",
+          "fa": "چقدر است؟",
+          "fahint": "هور مؤکه کُستار دِ",
+          "next": "n3",
+          "keywords": ["hur", "mycket", "kostar"]
+        },
+        {
+          "sv": "Kan du visa mig?",
+          "fa": "می‌شود نشانم بدهی؟",
+          "fahint": "کان دو ویسا می",
+          "next": "n3",
+          "keywords": ["visa"]
+        }
+      ]
+    },
+    {
+      "id": "n2b",
+      "partnerSv": "Absolut, säg till om du behöver något.",
+      "partnerFa": "حتماً، اگر چیزی خواستی بگو.",
+      "partnerFahint": "آبسولوت، سَی تیل اُم دو به‌هؤور نُگُت",
+      "options": [
+        {
+          "sv": "Tack, det gör jag.",
+          "fa": "ممنون، حتماً.",
+          "fahint": "تَک، دِ یؤر یا",
+          "next": "n3",
+          "keywords": ["tack"]
+        },
+        {
+          "sv": "Förresten, var är kassan?",
+          "fa": "راستی، صندوق کجاست؟",
+          "fahint": "فؤرِستن، وار اَر کاسان",
+          "next": "n3",
+          "keywords": ["var", "kassan"]
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "partnerSv": "Varsågod. Något annat?",
+      "partnerFa": "خواهش می‌کنم. چیز دیگری هم می‌خواهی؟",
+      "partnerFahint": "واشُ‌گود. نُگُت آنات",
+      "options": [
+        {
+          "sv": "Ja, ett kilo tomater också.",
+          "fa": "بله، یک کیلو گوجه هم.",
+          "fahint": "یا، اِت شیلو توماتر اُکسُ",
+          "next": "n4",
+          "keywords": ["kilo", "tomater"]
+        },
+        {
+          "sv": "Nej tack, det var allt.",
+          "fa": "نه ممنون، همین بود.",
+          "fahint": "نِی تَک، دِ وار آلت",
+          "next": "n4",
+          "keywords": ["nej", "allt"]
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "partnerSv": "Det blir sextio kronor. Betalar du med kort?",
+      "partnerFa": "شصت کرون می‌شود. با کارت پرداخت می‌کنی؟",
+      "partnerFahint": "دِ بلیر سِکستیو کرونور. بتالار دو مِد کُرت",
+      "options": [
+        {
+          "sv": "Ja, jag betalar med kort.",
+          "fa": "بله، با کارت پرداخت می‌کنم.",
+          "fahint": "یا، یا بتالار مِد کُرت",
+          "next": "n5",
+          "keywords": ["betalar", "kort"]
+        },
+        {
+          "sv": "Kan jag betala kontant?",
+          "fa": "می‌توانم نقد بدهم؟",
+          "fahint": "کان یا بتالا کُنتانت",
+          "next": "n5",
+          "keywords": ["betala", "kontant"]
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "partnerSv": "Tack så mycket. Ha en fin dag!",
+      "partnerFa": "خیلی ممنون. روز خوبی داشته باشی!",
+      "partnerFahint": "تَک سُ مؤکه. ها اِن فین داگ",
+      "options": [
+        {
+          "sv": "Tack detsamma! Hej då!",
+          "fa": "همچنین! خداحافظ!",
+          "fahint": "تَک دِت‌ساما! هِی دُ",
+          "next": null,
+          "keywords": ["tack", "hej"]
+        },
+        {
+          "sv": "Tack, hej då!",
+          "fa": "ممنون، خداحافظ!",
+          "fahint": "تَک، هِی دُ",
+          "next": null,
+          "keywords": ["tack", "hej"]
+        }
+      ]
+    }
+  ]
+}

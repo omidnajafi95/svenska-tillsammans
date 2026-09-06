@@ -1,0 +1,164 @@
+{
+  "id": "presentera",
+  "icon": "🤝",
+  "fa": "معرفی خودت به یک نفر تازه",
+  "sv": "Presentera dig för en ny person",
+  "introFa": "در کلاس زبان کنار کسی نشسته‌ای که تازه آمده است.",
+  "difficulty": "medium",
+  "startNode": "n1",
+  "nodes": [
+    {
+      "id": "n1",
+      "partnerSv": "Hej! Är den här platsen ledig?",
+      "partnerFa": "سلام! این صندلی خالی است؟",
+      "partnerFahint": "هِی! اَر دِن هَر پلاتسن لیدی",
+      "options": [
+        {
+          "sv": "Hej! Ja, varsågod.",
+          "fa": "سلام! بله، بفرما.",
+          "fahint": "هِی! یا، واشُ‌گود",
+          "next": "n2",
+          "keywords": ["ja", "varsågod"]
+        },
+        {
+          "sv": "Hej! Ja, sätt dig gärna.",
+          "fa": "سلام! بله، خواهش می‌کنم بنشین.",
+          "fahint": "هِی! یا، سَت دِی یَرنا",
+          "next": "n2",
+          "keywords": ["sätt", "gärna"]
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "partnerSv": "Tack! Jag heter Sara. Vad heter du?",
+      "partnerFa": "ممنون! اسم من سارا است. اسم تو چیست؟",
+      "partnerFahint": "تَک! یا هیتر سارا. وا هیتر دو",
+      "options": [
+        {
+          "sv": "Jag heter Maryam.",
+          "fa": "اسم من مریم است.",
+          "fahint": "یا هیتر مریم",
+          "next": "n3",
+          "keywords": ["heter"]
+        },
+        {
+          "sv": "Jag heter Maryam. Trevligt att träffas!",
+          "fa": "اسم من مریم است. از آشنایی خوشوقتم!",
+          "fahint": "یا هیتر مریم. ترِولیت اَت ترَفاس",
+          "next": "n3",
+          "keywords": ["heter", "trevligt"]
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "partnerSv": "Trevligt att träffas! Hur länge har du bott i Sverige?",
+      "partnerFa": "از آشنایی خوشوقتم! چند وقت است در سوئد هستی؟",
+      "partnerFahint": "ترِولیت اَت ترَفاس! هور لَنگه هار دو بوت ای سوَریه",
+      "options": [
+        {
+          "sv": "I ett år.",
+          "fa": "یک سال.",
+          "fahint": "ای اِت اُر",
+          "next": "n4",
+          "keywords": ["ett", "år"]
+        },
+        {
+          "sv": "Bara några månader.",
+          "fa": "فقط چند ماه.",
+          "fahint": "بارا نُگرا مُنادر",
+          "next": "n4",
+          "keywords": ["några", "månader"]
+        },
+        {
+          "sv": "Ursäkta, kan du prata långsammare?",
+          "fa": "ببخشید، می‌شود آهسته‌تر حرف بزنی؟",
+          "fahint": "اوشَکتا، کان دو پراتا لُنگ‌سامارِه",
+          "next": "n3b",
+          "keywords": ["prata", "långsammare"]
+        }
+      ]
+    },
+    {
+      "id": "n3b",
+      "partnerSv": "Självklart! Hur länge... har du bott... i Sverige?",
+      "partnerFa": "البته! چند وقت... است... در سوئد هستی؟",
+      "partnerFahint": "شِلو‌کلارت! هور لَنگه... هار دو بوت... ای سوَریه",
+      "options": [
+        {
+          "sv": "Tack! I ett år.",
+          "fa": "ممنون! یک سال.",
+          "fahint": "تَک! ای اِت اُر",
+          "next": "n4",
+          "keywords": ["tack", "år"]
+        },
+        {
+          "sv": "Nu förstår jag. Några månader.",
+          "fa": "حالا فهمیدم. چند ماه.",
+          "fahint": "نو فؤشتُر یا. نُگرا مُنادر",
+          "next": "n4",
+          "keywords": ["förstår", "månader"]
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "partnerSv": "Vad gör du på dagarna?",
+      "partnerFa": "روزها چه کار می‌کنی؟",
+      "partnerFahint": "وا یؤر دو پُ داگارنا",
+      "options": [
+        {
+          "sv": "Jag läser svenska.",
+          "fa": "سوئدی می‌خوانم.",
+          "fahint": "یا لَسر سوِنسکا",
+          "next": "n5",
+          "keywords": ["läser", "svenska"]
+        },
+        {
+          "sv": "Jag är hemma med barnen.",
+          "fa": "خانه پیش بچه‌ها هستم.",
+          "fahint": "یا اَر هِما مِد بارنن",
+          "next": "n5",
+          "keywords": ["hemma", "barnen"]
+        },
+        {
+          "sv": "Jag söker jobb.",
+          "fa": "دنبال کار می‌گردم.",
+          "fahint": "یا سؤکر یُب",
+          "next": "n5",
+          "keywords": ["söker", "jobb"]
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "partnerSv": "Vad bra! Ska vi ta en fika efter lektionen?",
+      "partnerFa": "چه خوب! بعد از کلاس برویم قهوه بخوریم؟",
+      "partnerFahint": "وا برا! اسکا وی تا اِن فیکا افتر لِکشونن",
+      "options": [
+        {
+          "sv": "Ja, gärna!",
+          "fa": "بله، با کمال میل!",
+          "fahint": "یا، یَرنا",
+          "next": null,
+          "keywords": ["ja", "gärna"]
+        },
+        {
+          "sv": "Ja, det låter trevligt!",
+          "fa": "بله، خیلی خوب می‌شود!",
+          "fahint": "یا، دِ لُتر ترِولیت",
+          "next": null,
+          "keywords": ["låter", "trevligt"]
+        },
+        {
+          "sv": "Tyvärr kan jag inte i dag. En annan dag?",
+          "fa": "متأسفانه امروز نمی‌توانم. یک روز دیگر؟",
+          "fahint": "تؤ‌وَر کان یا اینته ای داگ. اِن آنان داگ",
+          "next": null,
+          "keywords": ["tyvärr", "annan", "dag"]
+        }
+      ]
+    }
+  ]
+}

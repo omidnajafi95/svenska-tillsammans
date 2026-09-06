@@ -1,0 +1,142 @@
+{
+  "id": "lakaren",
+  "icon": "🩺",
+  "fa": "پیش دکتر",
+  "sv": "Hos läkaren",
+  "introFa": "چند روز است سرت درد می‌کند. به درمانگاه رفته‌ای.",
+  "difficulty": "medium",
+  "startNode": "n1",
+  "nodes": [
+    {
+      "id": "n1",
+      "partnerSv": "Hej och välkommen. Vad kan jag hjälpa dig med?",
+      "partnerFa": "سلام و خوش آمدی. چه کمکی از دستم برمی‌آید؟",
+      "partnerFahint": "هِی اُ وَلکُمن. وا کان یا یِلپا دِی مِد",
+      "options": [
+        {
+          "sv": "Jag har ont i huvudet.",
+          "fa": "سرم درد می‌کند.",
+          "fahint": "یا هار اونت ای هوووِدت",
+          "next": "n2",
+          "keywords": ["ont", "huvudet"]
+        },
+        {
+          "sv": "Jag mår inte bra.",
+          "fa": "حالم خوب نیست.",
+          "fahint": "یا مُر اینته برا",
+          "next": "n2",
+          "keywords": ["mår", "inte", "bra"]
+        },
+        {
+          "sv": "Jag har feber och ont i halsen.",
+          "fa": "تب دارم و گلویم درد می‌کند.",
+          "fahint": "یا هار فیبر اُ اونت ای هالسن",
+          "next": "n2",
+          "keywords": ["feber", "ont", "halsen"]
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "partnerSv": "Hur länge har du haft ont?",
+      "partnerFa": "چند وقت است درد داری؟",
+      "partnerFahint": "هور لَنگه هار دو هافت اونت",
+      "options": [
+        {
+          "sv": "I tre dagar.",
+          "fa": "سه روز است.",
+          "fahint": "ای ترِه داگار",
+          "next": "n3",
+          "keywords": ["tre", "dagar"]
+        },
+        {
+          "sv": "Ungefär en vecka.",
+          "fa": "تقریباً یک هفته.",
+          "fahint": "اونیه‌فَر اِن وِکا",
+          "next": "n3",
+          "keywords": ["vecka"]
+        },
+        {
+          "sv": "Sedan i går.",
+          "fa": "از دیروز.",
+          "fahint": "سِن ای گُر",
+          "next": "n3",
+          "keywords": ["sedan", "går"]
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "partnerSv": "Tar du några mediciner i dag?",
+      "partnerFa": "الان دارویی مصرف می‌کنی؟",
+      "partnerFahint": "تار دو نُگرا مِدیسینر ای داگ",
+      "options": [
+        {
+          "sv": "Nej, inga mediciner.",
+          "fa": "نه، هیچ دارویی.",
+          "fahint": "نِی، اینگا مِدیسینر",
+          "next": "n4",
+          "keywords": ["nej", "mediciner"]
+        },
+        {
+          "sv": "Ja, jag tar tabletter mot huvudvärk.",
+          "fa": "بله، برای سردرد قرص می‌خورم.",
+          "fahint": "یا، یا تار تابلِتر موت هوووِدوَرک",
+          "next": "n4",
+          "keywords": ["tabletter", "huvudvärk"]
+        },
+        {
+          "sv": "Jag är allergisk mot penicillin.",
+          "fa": "به پنی‌سیلین حساسیت دارم.",
+          "fahint": "یا اَر آلِرگیسک موت پِنی‌سیلین",
+          "next": "n4",
+          "keywords": ["allergisk", "penicillin"]
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "partnerSv": "Tack. Jag skriver ut ett recept. Drick mycket vatten och vila.",
+      "partnerFa": "ممنون. برایت نسخه می‌نویسم. آب زیاد بنوش و استراحت کن.",
+      "partnerFahint": "تَک. یا اسکریور اوت اِت رِسِپت. دریک مؤکه واتن اُ ویلا",
+      "options": [
+        {
+          "sv": "Tack. Var hämtar jag medicinen?",
+          "fa": "ممنون. دارو را از کجا بگیرم؟",
+          "fahint": "تَک. وار هَمتار یا مِدیسینن",
+          "next": "n5",
+          "keywords": ["var", "hämtar", "medicinen"]
+        },
+        {
+          "sv": "Måste jag komma tillbaka?",
+          "fa": "باید دوباره بیایم؟",
+          "fahint": "مُسته یا کُما تیل‌باکا",
+          "next": "n5",
+          "keywords": ["måste", "tillbaka"]
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "partnerSv": "På apoteket. Hör av dig om det inte blir bättre.",
+      "partnerFa": "در داروخانه. اگر بهتر نشد خبر بده.",
+      "partnerFahint": "پُ آپوتیکت. هؤر آو دِی اُم دِ اینته بلیر بَتره",
+      "options": [
+        {
+          "sv": "Tack för hjälpen. Hej då!",
+          "fa": "ممنون از کمکت. خداحافظ!",
+          "fahint": "تَک فؤر یِلپن. هِی دُ",
+          "next": null,
+          "keywords": ["tack", "hjälpen"]
+        },
+        {
+          "sv": "Tack så mycket, hej då!",
+          "fa": "خیلی ممنون، خداحافظ!",
+          "fahint": "تَک سُ مؤکه، هِی دُ",
+          "next": null,
+          "keywords": ["tack", "hej"]
+        }
+      ]
+    }
+  ]
+}

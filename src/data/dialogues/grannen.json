@@ -1,0 +1,121 @@
+{
+  "id": "grannen",
+  "icon": "🏘️",
+  "fa": "دیدار با همسایه",
+  "sv": "Möta en granne",
+  "introFa": "در راه‌پله همسایهٔ جدیدت را می‌بینی. کمی گپ می‌زنید.",
+  "difficulty": "easy",
+  "startNode": "n1",
+  "nodes": [
+    {
+      "id": "n1",
+      "partnerSv": "Hej! Är det du som är ny här?",
+      "partnerFa": "سلام! تو همان تازه‌وارد هستی؟",
+      "partnerFahint": "هِی! اَر دِ دو سُم اَر نؤ هَر",
+      "options": [
+        {
+          "sv": "Hej! Ja, vi flyttade hit förra månaden.",
+          "fa": "سلام! بله، ماه پیش آمدیم.",
+          "fahint": "هِی! یا، وی فلؤتاده هیت فؤرا مُنادن",
+          "next": "n2",
+          "keywords": ["flyttade", "månaden"]
+        },
+        {
+          "sv": "Hej! Ja, jag är din nya granne.",
+          "fa": "سلام! بله، همسایهٔ جدیدت هستم.",
+          "fahint": "هِی! یا، یا اَر دین نؤا گرانه",
+          "next": "n2",
+          "keywords": ["nya", "granne"]
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "partnerSv": "Vad roligt! Jag heter Anna. Vad heter du?",
+      "partnerFa": "چه خوب! اسم من آنا است. اسم تو چیست؟",
+      "partnerFahint": "وا رولیت! یا هیتر آنا. وا هیتر دو",
+      "options": [
+        {
+          "sv": "Jag heter Maryam. Trevligt att träffas!",
+          "fa": "اسم من مریم است. از آشنایی خوشوقتم!",
+          "fahint": "یا هیتر مریم. ترِولیت اَت ترَفاس",
+          "next": "n3",
+          "keywords": ["heter", "trevligt"]
+        },
+        {
+          "sv": "Trevligt att träffas, Anna!",
+          "fa": "از آشنایی خوشوقتم، آنا!",
+          "fahint": "ترِولیت اَت ترَفاس، آنا",
+          "next": "n3",
+          "keywords": ["trevligt", "träffas"]
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "partnerSv": "Varifrån kommer du?",
+      "partnerFa": "اهل کجایی؟",
+      "partnerFahint": "واری‌فرُن کُمر دو",
+      "options": [
+        {
+          "sv": "Jag kommer från Iran.",
+          "fa": "من از ایران هستم.",
+          "fahint": "یا کُمر فرُن ایران",
+          "next": "n4",
+          "keywords": ["kommer", "från", "iran"]
+        },
+        {
+          "sv": "Från Iran. Jag pratar lite svenska.",
+          "fa": "از ایران. کمی سوئدی حرف می‌زنم.",
+          "fahint": "فرُن ایران. یا پراتار لیته سوِنسکا",
+          "next": "n4",
+          "keywords": ["iran", "pratar", "svenska"]
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "partnerSv": "Du pratar jättebra! Säg till om du behöver hjälp med något.",
+      "partnerFa": "خیلی خوب حرف می‌زنی! اگر کمکی خواستی بگو.",
+      "partnerFahint": "دو پراتار یَته‌برا! سَی تیل اُم دو به‌هؤور یِلپ مِد نُگُت",
+      "options": [
+        {
+          "sv": "Tack! Vet du var tvättstugan ligger?",
+          "fa": "ممنون! می‌دانی رختشویخانه کجاست؟",
+          "fahint": "تَک! ویت دو وار توَت‌ستوگان لیگر",
+          "next": "n5",
+          "keywords": ["var", "tvättstugan"]
+        },
+        {
+          "sv": "Tack så mycket, det var snällt.",
+          "fa": "خیلی ممنون، لطف کردی.",
+          "fahint": "تَک سُ مؤکه، دِ وار سنَلت",
+          "next": "n5",
+          "keywords": ["tack", "snällt"]
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "partnerSv": "Den ligger i källaren. Vi ses i trapphuset! Ha det så bra.",
+      "partnerFa": "در زیرزمین است. در راه‌پله می‌بینمت! موفق باشی.",
+      "partnerFahint": "دِن لیگر ای شَلارن. وی سیس ای تراپ‌هوست! ها دِ سُ برا",
+      "options": [
+        {
+          "sv": "Tack detsamma. Vi ses!",
+          "fa": "همچنین. می‌بینمت!",
+          "fahint": "تَک دِت‌ساما. وی سیس",
+          "next": null,
+          "keywords": ["tack", "ses"]
+        },
+        {
+          "sv": "Trevlig helg! Hej då!",
+          "fa": "آخر هفتهٔ خوبی داشته باشی! خداحافظ!",
+          "fahint": "ترِولی هِلی! هِی دُ",
+          "next": null,
+          "keywords": ["trevlig", "helg"]
+        }
+      ]
+    }
+  ]
+}

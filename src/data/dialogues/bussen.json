@@ -1,0 +1,136 @@
+{
+  "id": "bussen",
+  "icon": "🚌",
+  "fa": "در اتوبوس",
+  "sv": "På bussen",
+  "introFa": "می‌خواهی به مرکز شهر بروی و مطمئن نیستی کدام اتوبوس درست است.",
+  "difficulty": "easy",
+  "startNode": "n1",
+  "nodes": [
+    {
+      "id": "n1",
+      "partnerSv": "Hej! Stiger du på?",
+      "partnerFa": "سلام! سوار می‌شوی؟",
+      "partnerFahint": "هِی! ستیگر دو پُ",
+      "options": [
+        {
+          "sv": "Hej! Går den här bussen till centrum?",
+          "fa": "سلام! این اتوبوس به مرکز شهر می‌رود؟",
+          "fahint": "هِی! گُر دِن هَر بوسن تیل سنتروم",
+          "next": "n2",
+          "keywords": ["går", "bussen", "centrum"]
+        },
+        {
+          "sv": "Ja. Vilken buss går till sjukhuset?",
+          "fa": "بله. کدام اتوبوس به بیمارستان می‌رود؟",
+          "fahint": "یا. ویلکن بوس گُر تیل شوک‌هوست",
+          "next": "n2",
+          "keywords": ["vilken", "buss", "sjukhuset"]
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "partnerSv": "Ja, det gör den. Har du biljett?",
+      "partnerFa": "بله، می‌رود. بلیت داری؟",
+      "partnerFahint": "یا، دِ یؤر دِن. هار دو بیل‌یِت",
+      "options": [
+        {
+          "sv": "Nej. Var köper man biljett?",
+          "fa": "نه. بلیت را از کجا می‌خرند؟",
+          "fahint": "نِی. وار شؤپر مان بیل‌یِت",
+          "next": "n3",
+          "keywords": ["var", "köper", "biljett"]
+        },
+        {
+          "sv": "Ja, jag har biljett i appen.",
+          "fa": "بله، در اپلیکیشن بلیت دارم.",
+          "fahint": "یا، یا هار بیل‌یِت ای آپن",
+          "next": "n3b",
+          "keywords": ["biljett", "appen"]
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "partnerSv": "I appen, eller i kiosken vid hållplatsen.",
+      "partnerFa": "در اپلیکیشن، یا در دکهٔ کنار ایستگاه.",
+      "partnerFahint": "ای آپن، اِلر ای شیُسکن وید هُل‌پلاتسن",
+      "options": [
+        {
+          "sv": "Tack. Hur många hållplatser är det?",
+          "fa": "ممنون. چند ایستگاه است؟",
+          "fahint": "تَک. هور مُنگا هُل‌پلاتسر اَر دِ",
+          "next": "n4",
+          "keywords": ["hur", "många", "hållplatser"]
+        },
+        {
+          "sv": "Tack så mycket för hjälpen.",
+          "fa": "خیلی ممنون از کمکت.",
+          "fahint": "تَک سُ مؤکه فؤر یِلپن",
+          "next": "n4",
+          "keywords": ["tack", "hjälpen"]
+        }
+      ]
+    },
+    {
+      "id": "n3b",
+      "partnerSv": "Perfekt. Då kan du sätta dig.",
+      "partnerFa": "عالی. پس می‌توانی بنشینی.",
+      "partnerFahint": "پَرفِکت. دُ کان دو سَتا دِی",
+      "options": [
+        {
+          "sv": "Är den här platsen ledig?",
+          "fa": "این صندلی خالی است؟",
+          "fahint": "اَر دِن هَر پلاتسن لیدی",
+          "next": "n4",
+          "keywords": ["platsen", "ledig"]
+        },
+        {
+          "sv": "Tack. Hur många hållplatser är det?",
+          "fa": "ممنون. چند ایستگاه است؟",
+          "fahint": "تَک. هور مُنگا هُل‌پلاتسر اَر دِ",
+          "next": "n4",
+          "keywords": ["hur", "många", "hållplatser"]
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "partnerSv": "Det är fem hållplatser. Jag säger till när vi är framme.",
+      "partnerFa": "پنج ایستگاه است. وقتی رسیدیم می‌گویم.",
+      "partnerFahint": "دِ اَر فِم هُل‌پلاتسر. یا سَیر تیل نَر وی اَر فرامه",
+      "options": [
+        {
+          "sv": "Vad snällt, tack!",
+          "fa": "چه لطفی، ممنون!",
+          "fahint": "وا سنَلت، تَک",
+          "next": "n5",
+          "keywords": ["snällt", "tack"]
+        },
+        {
+          "sv": "Tack, det var snällt av dig.",
+          "fa": "ممنون، لطف کردی.",
+          "fahint": "تَک، دِ وار سنَلت آو دِی",
+          "next": "n5",
+          "keywords": ["tack", "snällt"]
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "partnerSv": "Nu är vi framme. Ha en bra dag!",
+      "partnerFa": "رسیدیم. روز خوبی داشته باشی!",
+      "partnerFahint": "نو اَر وی فرامه. ها اِن برا داگ",
+      "options": [
+        {
+          "sv": "Tack detsamma, hej då!",
+          "fa": "همچنین، خداحافظ!",
+          "fahint": "تَک دِت‌ساما، هِی دُ",
+          "next": null,
+          "keywords": ["tack", "hej"]
+        }
+      ]
+    }
+  ]
+}

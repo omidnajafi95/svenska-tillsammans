@@ -1,0 +1,135 @@
+{
+  "id": "cafeet",
+  "icon": "☕",
+  "fa": "در کافه",
+  "sv": "På caféet",
+  "introFa": "برای «فیکا» به کافه رفته‌ای — قهوه و یک شیرینی.",
+  "difficulty": "easy",
+  "startNode": "n1",
+  "nodes": [
+    {
+      "id": "n1",
+      "partnerSv": "Hej! Vad får det lov att vara?",
+      "partnerFa": "سلام! چه میل دارید؟",
+      "partnerFahint": "هِی! وا فُر دِ لُو اَت وارا",
+      "options": [
+        {
+          "sv": "Hej! En kaffe, tack.",
+          "fa": "سلام! یک قهوه، لطفاً.",
+          "fahint": "هِی! اِن کافه، تَک",
+          "next": "n2",
+          "keywords": ["kaffe", "tack"]
+        },
+        {
+          "sv": "Hej! En kaffe och en kanelbulle, tack.",
+          "fa": "سلام! یک قهوه و یک نان دارچینی، لطفاً.",
+          "fahint": "هِی! اِن کافه اُ اِن کانِل‌بوله، تَک",
+          "next": "n2",
+          "keywords": ["kaffe", "kanelbulle"]
+        },
+        {
+          "sv": "Hej! Vad rekommenderar du?",
+          "fa": "سلام! چه چیزی پیشنهاد می‌کنی؟",
+          "fahint": "هِی! وا رِکُمِندِرار دو",
+          "next": "n2b",
+          "keywords": ["rekommenderar"]
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "partnerSv": "Absolut. Vill du ha något att äta också?",
+      "partnerFa": "حتماً. چیزی هم برای خوردن می‌خواهی؟",
+      "partnerFahint": "آبسولوت. ویل دو ها نُگُت اَت اَتا اُکسُ",
+      "options": [
+        {
+          "sv": "Ja, en smörgås, tack.",
+          "fa": "بله، یک ساندویچ، لطفاً.",
+          "fahint": "یا، اِن اسمؤرگُس، تَک",
+          "next": "n3",
+          "keywords": ["smörgås"]
+        },
+        {
+          "sv": "Nej tack, det räcker.",
+          "fa": "نه ممنون، همین کافی است.",
+          "fahint": "نِی تَک، دِ رَکر",
+          "next": "n3",
+          "keywords": ["nej", "räcker"]
+        },
+        {
+          "sv": "Har ni något vegetariskt?",
+          "fa": "چیز گیاهی دارید؟",
+          "fahint": "هار نی نُگُت وِگه‌تاریسکت",
+          "next": "n3",
+          "keywords": ["vegetariskt"]
+        }
+      ]
+    },
+    {
+      "id": "n2b",
+      "partnerSv": "Kanelbullarna är nybakade i dag.",
+      "partnerFa": "نان‌های دارچینی امروز تازه پخته شده‌اند.",
+      "partnerFahint": "کانِل‌بولارنا اَر نؤ‌باکاده ای داگ",
+      "options": [
+        {
+          "sv": "Då tar jag en sådan, tack.",
+          "fa": "پس یکی از همان‌ها، لطفاً.",
+          "fahint": "دُ تار یا اِن سُدان، تَک",
+          "next": "n3",
+          "keywords": ["tar", "tack"]
+        },
+        {
+          "sv": "Det låter gott. En kaffe också, tack.",
+          "fa": "خوب به نظر می‌رسد. یک قهوه هم، لطفاً.",
+          "fahint": "دِ لُتر گُت. اِن کافه اُکسُ، تَک",
+          "next": "n3",
+          "keywords": ["kaffe", "också"]
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "partnerSv": "Det blir femtiofem kronor. Ska du äta här eller ta med?",
+      "partnerFa": "پنجاه و پنج کرون می‌شود. اینجا می‌خوری یا با خودت می‌بری؟",
+      "partnerFahint": "دِ بلیر فِمتیو‌فِم کرونور. اسکا دو اَتا هَر اِلر تا مِد",
+      "options": [
+        {
+          "sv": "Jag äter här, tack.",
+          "fa": "همین‌جا می‌خورم، ممنون.",
+          "fahint": "یا اَتر هَر، تَک",
+          "next": "n4",
+          "keywords": ["äter", "här"]
+        },
+        {
+          "sv": "Jag tar med, tack.",
+          "fa": "با خودم می‌برم، ممنون.",
+          "fahint": "یا تار مِد، تَک",
+          "next": "n4",
+          "keywords": ["tar", "med"]
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "partnerSv": "Varsågod! Smaklig måltid.",
+      "partnerFa": "بفرما! نوش جان.",
+      "partnerFahint": "واشُ‌گود! اسماکلی مُلتید",
+      "options": [
+        {
+          "sv": "Tack så mycket!",
+          "fa": "خیلی ممنون!",
+          "fahint": "تَک سُ مؤکه",
+          "next": null,
+          "keywords": ["tack"]
+        },
+        {
+          "sv": "Tack, det ser jättegott ut!",
+          "fa": "ممنون، خیلی خوشمزه به نظر می‌رسد!",
+          "fahint": "تَک، دِ سیر یَته‌گُت اوت",
+          "next": null,
+          "keywords": ["tack", "jättegott"]
+        }
+      ]
+    }
+  ]
+}
