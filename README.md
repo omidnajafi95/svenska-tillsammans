@@ -12,11 +12,14 @@ Allt körs i webbläsaren. Ingen server, ingen inloggning, ingen kostnad, ingen 
 |---|---|
 | 🏠 **Dagens pass** | 3 nya ord + 5 repetitioner + 1 uttalsövning, ca 5 minuter |
 | 💬 **Vardagsfraser** | 128 fraser i 8 kategorier, alla med persisk uttalshjälp |
-| 🗂️ **Ordkort** | 260 ord i 12 teman, schemalagda med förenklad SM-2 |
+| 🗂️ **Ordkort** | 671 ord i 25 teman (kurs A–D), schemalagda med förenklad SM-2 |
 | 🎤 **Uttalslabb** | 7 ljud (å, ä, ö, y, sj, tj, lång/kort vokal) med minimala par |
 | 🗣️ **Samtal** | 6 förgrenade dialogträd med talat eller valt svar |
 | 📐 **Grammatik** | 29 lektioner (kurs A–D) med 106 självrättande övningar |
 | 📖 **Läsa och lyssna** | 8 texter med 31 frågor, hörförståelse via uppläsning |
+| ✍️ **Skriva** | 6 skrivuppgifter: lucktext, ordföljd och fri text med checklista |
+| 🇸🇪 **Samhället** | 8 avsnitt om vård, skola, arbete, rättigheter och vardagskultur |
+| 📝 **Provsimulering** | Alla fyra provdelar på tid, med resultat per del |
 | 📈 **Framsteg** | Streak, statistik och export/import av all data |
 
 ---
@@ -139,6 +142,14 @@ Lägg till en `GrammarRule` i filen för sin kategori; den dyker upp automatiskt
 
 En `ComprehensionText` med `kind: 'listening'` är samma data som en läsförståelsetext — appen döljer bara orden och läser upp dem i stället. Skriv därför texten så att den fungerar båda vägarna.
 
+### Nya skrivuppgifter — `src/data/writing.ts`
+
+Tre uppgiftstyper. `gapfill` och `order` rättas automatiskt; `guided` är fri text som **inte** rättas — hon får uppgiften, checklistan en rättare använder, och ett exempelsvar som låses upp först när hennes egen text är lång nog. Det är avsiktligt: fri text går inte att bedöma offline, och att låtsas annars vore oärligt.
+
+### Nya samhällsavsnitt — `src/data/society.ts`
+
+Varje `SocietyTopic` har förklaring på persiska, de svenska termerna hon faktiskt möter på brev och skyltar, konkreta saker att göra, och några kontrollfrågor.
+
 ### Nya uttalsövningar — `src/data/sounds.ts`
 
 Lägg till en `SoundDrill` och lägg till dess id i `SoundId` i `types.ts`. Minimala par är det viktiga: två riktiga ord som skiljer sig på ett enda ljud.
@@ -184,7 +195,11 @@ src/
 │  └─ date.ts       lokala dagnycklar (YYYY-MM-DD) för streak och repetition
 ├─ context/         Settings, Progress, Speech
 ├─ components/      SwedishText, SpeakButtons, MicButton, Flashcard, …
-├─ data/            allt innehåll (fraser, ord, ljud, dialoger)
+├─ data/            allt innehåll
+│  ├─ vocab/        ordförrådet, uppdelat per temagrupp
+│  ├─ grammar/      en fil per ordklass/kategori
+│  ├─ dialogues/    ett träd per .json-fil
+│  └─ texts, writing, society, sounds, phrases
 └─ pages/           en fil per modul
 ```
 

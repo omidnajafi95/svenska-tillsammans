@@ -3,7 +3,9 @@ import { Card } from '../components/ui';
 import { useProgress } from '../context/ProgressContext';
 import { ALL_PHRASES } from '../data/phrases';
 import { GRAMMAR_RULES } from '../data/grammar';
+import { SOCIETY_TOPICS } from '../data/society';
 import { COMPREHENSION_TEXTS } from '../data/texts';
+import { WRITING_EXERCISES } from '../data/writing';
 import { ALL_WORDS } from '../data/words';
 import { useT } from '../i18n';
 import { addDays } from '../lib/date';
@@ -20,6 +22,14 @@ export function Stats() {
   const deck = summarizeDeck(ALL_WORDS, srs, today);
   // A grammar lesson counts as done at 80 % - the same bar the drill uses.
   const grammarDone = GRAMMAR_RULES.filter((r) => (progress.grammarScores[r.id] ?? 0) >= 80).length;
+  // Texts, writing tasks and society topics all record completion under the
+  // same key, so each counter must filter to its own ids - otherwise a
+  // finished writing task would inflate the reading counter past its total.
+  const countDone = (ids: string[]) =>
+    ids.filter((id) => progress.textsCompleted.includes(id)).length;
+  const textsDone = countDone(COMPREHENSION_TEXTS.map((t) => t.id));
+  const writingDone = countDone(WRITING_EXERCISES.map((w) => w.id));
+  const societyDone = countDone(SOCIETY_TOPICS.map((t) => t.id));
 
   const days = Object.values(progress.days);
   const totalReviews = days.reduce((sum, day) => sum + day.reviews, 0);
@@ -55,10 +65,9 @@ export function Stats() {
     { label: t.stats.averageScore, value: attempts > 0 ? t.common.percent(averageScore) : '—' },
     { label: t.stats.dialoguesDone, value: t.meta.num(progress.dialoguesCompleted.length) },
     { label: t.stats.grammarDone, value: t.common.counter(grammarDone, GRAMMAR_RULES.length) },
-    {
-      label: t.stats.textsDone,
-      value: t.common.counter(progress.textsCompleted.length, COMPREHENSION_TEXTS.length),
-    },
+    { label: t.stats.textsDone, value: t.common.counter(textsDone, COMPREHENSION_TEXTS.length) },
+    { label: t.stats.writingDone, value: t.common.counter(writingDone, WRITING_EXERCISES.length) },
+    { label: t.stats.societyDone, value: t.common.counter(societyDone, SOCIETY_TOPICS.length) },
   ];
 
   return (

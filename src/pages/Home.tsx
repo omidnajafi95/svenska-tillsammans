@@ -138,7 +138,30 @@ export function Home() {
           subtitle={t.modules.texts.subtitle}
           ariaLabel={t.a11y.openModule(t.modules.texts.title)}
         />
+        <TileLink
+          to="/skriva"
+          icon="✍️"
+          title={t.modules.writing.title}
+          subtitle={t.modules.writing.subtitle}
+          ariaLabel={t.a11y.openModule(t.modules.writing.title)}
+        />
+        <TileLink
+          to="/samhalle"
+          icon="🇸🇪"
+          title={t.modules.society.title}
+          subtitle={t.modules.society.subtitle}
+          ariaLabel={t.a11y.openModule(t.modules.society.title)}
+        />
       </div>
+
+      {/* The full run-through gets its own row - it is a bigger commitment. */}
+      <Link
+        to="/prov"
+        className="btn btn-secondary mt-3 w-full no-underline"
+        style={{ color: 'var(--text)' }}
+      >
+        📝 {t.modules.exam.title}
+      </Link>
 
       <div className="mt-6 grid grid-cols-2 gap-3">
         <Link

@@ -1,4 +1,10 @@
 import type { ThemeInfo, Word, WordTheme } from './types';
+import { ARBETE_WORDS } from './vocab/arbete';
+import { HALSA_WORDS } from './vocab/halsa';
+import { MER_WORDS } from './vocab/mer';
+import { SAMHALLE_WORDS } from './vocab/samhalle';
+import { SPRAK_WORDS } from './vocab/sprak';
+import { VARDAG_WORDS } from './vocab/vardag';
 
 /**
  * The starter vocabulary: 260 high-frequency words across twelve themes.
@@ -360,6 +366,20 @@ export const WORD_THEMES: ThemeInfo[] = [
   { id: 'kanslor', icon: '💛', fa: 'احساسات', sv: 'Känslor' },
   { id: 'verb', icon: '🏃', fa: 'فعل‌ها', sv: 'Verb' },
   { id: 'adjektiv', icon: '✨', fa: 'صفت‌ها', sv: 'Adjektiv' },
+  // SFI themes, added on top of the starter set.
+  { id: 'arbete', icon: '💼', fa: 'کار', sv: 'Arbete' },
+  { id: 'ekonomi', icon: '💰', fa: 'پول و اقتصاد', sv: 'Ekonomi' },
+  { id: 'samhalle', icon: '🏛️', fa: 'جامعه و ادارات', sv: 'Samhälle' },
+  { id: 'utbildning', icon: '🎓', fa: 'تحصیل', sv: 'Utbildning' },
+  { id: 'halsa', icon: '🩺', fa: 'سلامتی', sv: 'Hälsa' },
+  { id: 'stad', icon: '🏙️', fa: 'شهر', sv: 'Stad' },
+  { id: 'resa', icon: '🚆', fa: 'سفر و رفت‌وآمد', sv: 'Resa' },
+  { id: 'hushall', icon: '🧺', fa: 'خانه‌داری', sv: 'Hushåll' },
+  { id: 'natur', icon: '🌳', fa: 'طبیعت', sv: 'Natur' },
+  { id: 'fritid', icon: '⚽', fa: 'اوقات فراغت', sv: 'Fritid' },
+  { id: 'teknik', icon: '📱', fa: 'فناوری', sv: 'Teknik' },
+  { id: 'egenskaper', icon: '🙂', fa: 'ویژگی‌های شخصی', sv: 'Egenskaper' },
+  { id: 'smaord', icon: '🔗', fa: 'کلمات ربط و قید', sv: 'Småord' },
 ];
 
 /** The whole deck, in teaching order (concrete nouns first, verbs later). */
@@ -376,7 +396,20 @@ export const ALL_WORDS: Word[] = [
   ...kanslor,
   ...verb,
   ...adjektiv,
+  // Added for the SFI syllabus - see src/data/vocab/.
+  ...ARBETE_WORDS,
+  ...SAMHALLE_WORDS,
+  ...HALSA_WORDS,
+  ...VARDAG_WORDS,
+  ...SPRAK_WORDS,
+  ...MER_WORDS,
 ];
+
+/** Guard against a copy-paste id collision, which would corrupt the scheduler. */
+const duplicateIds = ALL_WORDS.map((w) => w.id).filter((id, i, all) => all.indexOf(id) !== i);
+if (duplicateIds.length > 0) {
+  throw new Error(`Duplicate word ids in the vocabulary: ${duplicateIds.join(', ')}`);
+}
 
 export function wordsByTheme(theme: WordTheme): Word[] {
   return ALL_WORDS.filter((w) => w.theme === theme);

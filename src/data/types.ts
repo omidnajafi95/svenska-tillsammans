@@ -80,7 +80,21 @@ export type WordTheme =
   | 'klader'
   | 'kanslor'
   | 'verb'
-  | 'adjektiv';
+  | 'adjektiv'
+  // Added for the SFI syllabus - the vocabulary the courses actually build on.
+  | 'arbete'
+  | 'ekonomi'
+  | 'samhalle'
+  | 'utbildning'
+  | 'halsa'
+  | 'stad'
+  | 'resa'
+  | 'hushall'
+  | 'natur'
+  | 'fritid'
+  | 'teknik'
+  | 'egenskaper'
+  | 'smaord';
 
 /** Persian labels for word classes, kept short so they fit on a card. */
 export type PartOfSpeech =
@@ -99,6 +113,11 @@ export interface Word {
   fahint: string;
   pos: PartOfSpeech;
   theme: WordTheme;
+  /**
+   * Which SFI course first needs this word. Missing means the starter set,
+   * which is all Kurs A material.
+   */
+  level?: 'A' | 'B' | 'C' | 'D';
   /** One short Swedish example sentence. */
   exampleSv: string;
   /** Persian translation of the example. */

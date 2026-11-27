@@ -4,6 +4,7 @@ import { SettingsProvider, useSettings } from './context/SettingsContext';
 import { SpeechProvider } from './context/SpeechContext';
 import { I18nProvider } from './i18n';
 import { DailySession } from './pages/DailySession';
+import { Exam } from './pages/Exam';
 import { DialogueList, DialoguePlayer } from './pages/Dialogues';
 import { Flashcards } from './pages/Flashcards';
 import { GrammarIndex, GrammarLesson } from './pages/Grammar';
@@ -11,8 +12,10 @@ import { Home } from './pages/Home';
 import { PhraseCategories, PhraseList } from './pages/Phrases';
 import { PronunciationDrill, PronunciationSounds } from './pages/Pronunciation';
 import { Settings } from './pages/Settings';
+import { SocietyList, SocietyTopicPage } from './pages/Society';
 import { Stats } from './pages/Stats';
 import { TextExercise, TextList } from './pages/Texts';
+import { WritingExercisePage, WritingList } from './pages/Writing';
 
 /**
  * Routing uses HashRouter on purpose: the build is a plain static bundle, and
@@ -41,6 +44,14 @@ function AppRoutes() {
 
       <Route path="/samtal" element={<DialogueList />} />
       <Route path="/samtal/:dialogueId" element={<DialoguePlayer />} />
+
+      <Route path="/skriva" element={<WritingList />} />
+      <Route path="/skriva/:exerciseId" element={<WritingExercisePage />} />
+
+      <Route path="/samhalle" element={<SocietyList />} />
+      <Route path="/samhalle/:topicId" element={<SocietyTopicPage />} />
+
+      <Route path="/prov" element={<Exam />} />
 
       <Route path="/framsteg" element={<Stats />} />
       <Route path="/installningar" element={<Settings />} />
