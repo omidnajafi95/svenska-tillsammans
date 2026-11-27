@@ -147,7 +147,7 @@ export function Home() {
         />
         <TileLink
           to="/samhalle"
-          icon="🇸🇪"
+          icon="🧭"
           title={t.modules.society.title}
           subtitle={t.modules.society.subtitle}
           ariaLabel={t.a11y.openModule(t.modules.society.title)}
